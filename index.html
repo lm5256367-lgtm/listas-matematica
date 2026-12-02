@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listas de Exercícios - Matemática</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2937; max-width: 800px; margin: 0 auto; padding: 20px; }
+    header { text-align: center; margin-bottom: 24px; }
+    .filtros { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    button { padding: 8px 16px; border: none; border-radius: 20px; background: #e5e7eb; cursor: pointer; font-weight: 600; }
+    button.ativo { background: #2563eb; color: white; }
+    .card { background: white; padding: 16px 20px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .tag { font-size: 12px; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 6px; font-weight: bold; }
+    .btn-download { background: #16a34a; color: white; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Listas de Exercícios</h1>
+    <p>Selecione sua turma para filtrar os materiais</p>
+  </header>
+
+  <div class="filtros">
+    <button class="ativo" onclick="filtrar('todas', this)">Todas</button>
+    <button onclick="filtrar('1ano', this)">1º Ano</button>
+    <button onclick="filtrar('2ano', this)">2º Ano</button>
+    <button onclick="filtrar('3ano', this)">3º Ano</button>
+  </div>
+
+  <div id="listas">
+    <div class="card" data-turma="1ano">
+      <div>
+        <span class="tag">1º Ano</span>
+        <h3>Lista 01 - Conjuntos e Funções</h3>
+      </div>
+      <a class="btn-download" href="Lista 1 - Função do 2ºgrau" target="_blank" download>Baixar PDF</a>
+    </div>
+
+    <div class="card" data-turma="2ano">
+      <div>
+        <span class="tag">2º Ano</span>
+        <h3>Lista 01 - Trigonometria no Triângulo</h3>
+      </div>
+      <a class="btn-download" href="LINK_DO_PDF_2" target="_blank" download>Baixar PDF</a>
+    </div>
+  </div>
+
+  <script>
+    function filtrar(turma, botao) {
+      document.querySelectorAll('.filtros button').forEach(b => b.classList.remove('ativo'));
+      botao.classList.add('ativo');
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = (turma === 'todas' || card.dataset.turma === turma) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
